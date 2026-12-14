@@ -1689,9 +1689,10 @@
         .on('keypress', $.proxy(this.keypress, this))
         .on('keyup',    $.proxy(this.keyup, this))
 
-      if ($.browser.webkit || $.browser.msie) {
-        this.$element.on('keydown', $.proxy(this.keypress, this))
-      }
+      // $.browser was removed in jQuery 1.9. Modern browsers do not fire
+      // keypress for navigation keys, so always listen to keydown as well
+      // (this is the path WebKit/Blink browsers already took).
+      this.$element.on('keydown', $.proxy(this.keypress, this))
 
       this.$menu
         .on('click', $.proxy(this.click, this))
