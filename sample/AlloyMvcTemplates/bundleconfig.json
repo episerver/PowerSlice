@@ -13,7 +13,6 @@
     "outputFileName": "wwwroot/js/script.min.js",
     "inputFiles": [
       "wwwroot/js/jquery.js",
-      "wwwroot/js/jquery-migrate.js",
       "wwwroot/js/bootstrap.js"
     ],
     "minify": {
